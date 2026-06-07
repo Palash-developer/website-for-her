@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Our Little Story ❤️</h1>
+
+            <p>
+                You walked into my life so quietly, yet somehow became the loudest reason behind my happiest smiles.
+            </p>
+
+            <a href="#gallery" class="btn">
+                Explore Our Memories
+            </a>
+        </div>
+    </section>
+
+    <section id="gallery">
+
+        <h2 class="section-title">Favorite Memories</h2>
+
+        <div class="gallery">
+
+            <div class="card">
+                <img src="./assets/asset_1 (3).jpeg" alt="">
+                <div class="card-text">
+                    <h3>Black Saree and You ❤️</h3>
+                    <p>A moment I'll always cherish.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./assets/asset_2 (1).jpeg" alt="">
+                <div class="card-text">
+                    <h3>Your Beautiful Smile ✨</h3>
+                    <p>The smile that makes every day brighter.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./assets/asset_1 (2).jpeg" alt="">
+                <div class="card-text">
+                    <h3>Special Evening 🌙</h3>
+                    <p>A memory worth reliving forever.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="twinning-section">
+
+        <div class="twinning-container">
+
+            <div class="twinning-image">
+                <img src="./assets/asset_2 (2).jpeg" alt="Twinning Left">
+            </div>
+
+            <div class="twinning-text">
+                <h2>The First Time We Twinned at the Office ❤️</h2>
+                <p>
+                    A simple day at work that somehow became one of my favorite memories.
+                </p>
+            </div>
+
+            <div class="twinning-image">
+                <img src="./assets/asset_2 (3).jpeg" alt="Twinning Right">
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">Our Journey</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h3>✨ The Beginning</h3>
+                <p>It all started with a Messenger chat — and look how far we've come.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>✨ Our Little Escape After Work</h3>
+                <p>After a hectic day at work, those evening walks became our little escape.
+
+                    What started as a simple walk home slowly became our time — a time to talk, laugh, share stories,
+                    and leave the stress of the day behind.
+
+                    Some of my favorite conversations happened on those walks, and somehow, even the longest days felt
+                    lighter when I was walking beside you. ❤️
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>❤️ Favorite Memory</h3>
+                <p>A moment that still makes me smile — when a simple kiss turned into three words that changed
+                    everything: "I love you."</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">A Letter For You</h2>
+
+        <div class="letter-box">
+
+            <button class="open-letter" onclick="showLetter()">
+                Open Letter ❤️
+            </button>
+
+            <div class="letter" id="letter">
+
+                <p>
+                    Somehow, in the middle of ordinary days,
+                    you became my favorite thought.
+                    <br><br>
+
+                    Thank you for every smile,
+                    every conversation,
+                    every memory,
+                    and every little moment that became special because it was shared with you.
+                    <br><br>
+
+                    No matter where life takes us,
+                    you'll always have a beautiful place in my story. ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Made with ❤️ just for you
+    </footer>
+
+    <script>
+
+        const hearts = document.getElementById("hearts");
+
+        for (let i = 0; i < 40; i++) {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.fontSize = (10 + Math.random() * 30) + "px";
+            heart.style.animationDuration = (8 + Math.random() * 10) + "s";
+
+            hearts.appendChild(heart);
+        }
+
+        function showLetter() {
+            document.getElementById("letter").style.display = "block";
+        }
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+
+            });
+
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.card,.timeline-item')
+            .forEach(el => observer.observe(el));
+
+    </script>
+
+</body>
+
+</html>
